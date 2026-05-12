@@ -1,0 +1,17 @@
+# MSTAR Requirements
+# Core dependencies - Python 3.10+
+
+# No external dependencies - pure Python implementation
+# The following are optional for enhanced functionality:
+
+# For async operations (optional)
+# asyncio-mqtt>=0.16.0
+
+# For HTTP requests (optional, if using remote APIs)
+# requests>=2.31.0
+
+# For rich CLI output (optional)
+# rich>=13.0.0
+
+# For data serialization (optional)
+# orjson>=3.9.0
