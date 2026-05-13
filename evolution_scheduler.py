@@ -193,28 +193,56 @@ class EvolutionScheduler:
         return cycle
     
     def _phase_evaluate(self, cycle: EvolutionCycle) -> EvolutionCycle:
-        """阶段 1: 评估"""
-        # 评估一些随机程序
-        programs = self.population.list_programs(status="active")[:5]
+        """
+        Phase 1: Evaluate — load REAL episode data from evaluator storage.
         
-        for program in programs:
+        Only evaluates programs that have real episode records.
+        For programs with no real episodes, skips them entirely (no fake data).
+        """
+        all_programs = self.population.list_programs(status="active")
+        
+        evaluated_this_cycle = set()
+        
+        for program in all_programs:
             program_id = program.get("program_id")
             
-            # 模拟评估
-            success = program.get("evolution", {}).get("fitness_score", 0.5) > 0.4
+            # Get REAL episodes from evaluator storage
+            episodes = self.evaluator.get_program_episodes(program_id)
             
-            self.evaluator.record_episode(
+            # Filter out legacy fake episodes (query="evaluation query")
+            real_episodes = [
+                e for e in episodes
+                if e.query and e.query != "evaluation query"
+            ]
+            
+            if not real_episodes:
+                # No real data — do NOT fake it. Skip this program.
+                continue
+            episodes = real_episodes
+            
+            # Compute real fitness from actual episodes
+            total = len(episodes)
+            successes = sum(1 for e in episodes if e.success)
+            quality_scores = [e.quality_score for e in episodes if e.quality_score > 0]
+            avg_quality = sum(quality_scores) / len(quality_scores) if quality_scores else 0.0
+            
+            # Real success rate
+            success_rate = successes / total if total > 0 else 0.0
+            real_success = success_rate >= 0.5  # ≥50% success = success
+            
+            # Update population program with REAL episode counts
+            self.population.update_program_fitness(
                 program_id=program_id,
-                query="evaluation query",
-                response="evaluation response",
-                success=success,
-                latency_ms=100 + (hash(program_id) % 500),
-                quality_score=0.5 + (hash(program_id) % 50) / 100,
+                episode_count=total,
+                success_count=successes,
+                quality_score=avg_quality,
             )
             
             cycle.evaluate_count += 1
-            if success:
+            if real_success:
                 cycle.evaluate_success += 1
+            
+            evaluated_this_cycle.add(program_id)
         
         return cycle
     

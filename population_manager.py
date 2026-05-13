@@ -364,6 +364,55 @@ class PopulationManager:
         except Exception:
             pass
     
+    def update_program_fitness(
+        self,
+        program_id: str,
+        episode_count: int,
+        success_count: int,
+        quality_score: float,
+    ):
+        """
+        Update a program's evolution metrics from real episode data.
+        Recalculates fitness_score based on actual performance.
+        """
+        program_file = self.programs_dir / f"{program_id}.json"
+        if not program_file.exists():
+            return
+        
+        try:
+            program = json.loads(program_file.read_text())
+            evolution = program.get("evolution", {})
+            
+            # Update episode counts
+            prev_episodes = evolution.get("episode_count", 0)
+            prev_successes = evolution.get("success_count", 0)
+            evolution["episode_count"] = prev_episodes + episode_count
+            evolution["success_count"] = prev_successes + success_count
+            
+            # Recalculate fitness: success_rate × quality_score (weighted)
+            total_episodes = evolution["episode_count"]
+            total_successes = evolution["success_count"]
+            
+            if total_episodes > 0:
+                success_rate = total_successes / total_episodes
+                adj_quality = quality_score if quality_score > 0 else 0.5
+                evolution["fitness_score"] = round(
+                    (success_rate * 0.6 + adj_quality * 0.4), 4
+                )
+            else:
+                evolution["fitness_score"] = 0.5  # neutral default
+            
+            program["evolution"] = evolution
+            program_file.write_text(json.dumps(program, indent=2, ensure_ascii=False))
+            
+            # Update status based on fitness
+            if evolution["fitness_score"] < 0.2 and total_episodes >= 3:
+                program["status"] = "deprecated"
+                program_file.write_text(json.dumps(program, indent=2, ensure_ascii=False))
+        
+        except Exception:
+            pass
+    
     def get_stats(self) -> PopulationStats:
         """获取种群统计"""
         programs = self.list_programs()

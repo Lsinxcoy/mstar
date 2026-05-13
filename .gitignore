@@ -55,12 +55,32 @@ env/
 Thumbs.db
 
 # MSTAR specific - 运行时生成的文件
-registry/programs/*.json
-snapshots/
+registry/programs/
+registry/*.jsonl
+registry/*.json
+!registry/index.json
+!registry/schema_registry.py
+evaluator/episodes.jsonl
+evaluator/quality_reports.jsonl
+monitoring/health_history.jsonl
+monitoring/snapshots/
+forgetting/forget_history.jsonl
+memory_router/route_history.jsonl
+memory_router/dynamic_pool.json
+trend_analysis/daily_metrics.jsonl
+trend_analysis/trend_reports.jsonl
+transfer_learning/transfer_history.jsonl
+transfer_learning/transfer_knowledge.jsonl
+transfer_learning/learning_*.jsonl
+active_learning/learning_*.jsonl
+task_classifier/classification_history.jsonl
+population/
 evolution_cycles.jsonl
 evolution_report.json
 mutations.jsonl
+snapshots/
 *.log
+mstar.db
 
 # Credentials
 .env

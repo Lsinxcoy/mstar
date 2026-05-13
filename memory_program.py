@@ -189,6 +189,7 @@ class Evolution:
     mutation_count: int = 0            # 变异次数
     last_mutation: str | None = None   # 上次变异类型
     lineage: list[str] = field(default_factory=list)  # 进化链
+    mutation_history: list[dict] = field(default_factory=list)  # 变异历史记录
     
     def to_dict(self) -> dict:
         return {
@@ -204,6 +205,7 @@ class Evolution:
             "mutation_count": self.mutation_count,
             "last_mutation": self.last_mutation,
             "lineage": self.lineage,
+            "mutation_history": self.mutation_history,
         }
     
     @property
