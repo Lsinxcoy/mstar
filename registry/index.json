@@ -18,7 +18,11 @@
       "correction_001_mut7339_mut9782",
       "correction_001_mut7339_mut2800",
       "instinct_audit_wo_mut3328",
-      "instinct_memory_s_mut4843"
+      "instinct_memory_s_mut4843",
+      "instinct_skill_wo_mut1236",
+      "correction_001_mut7339_mut9782_mut8827",
+      "instinct_skill_wo_mut8027",
+      "instinct_coding_s_mut3741"
     ],
     "general": [
       "session_001",
@@ -84,9 +88,21 @@
       "skill_swarm-ui_mut1310",
       "skill_huashu-prompt-sa_mut8616",
       "skill_autonomous-loops_mut8789",
-      "skill_verification-loo_mut5331"
+      "skill_verification-loo_mut5331",
+      "skill_open-design-load_mut4966",
+      "skill_karpathy-princip_mut3459",
+      "skill_swarm-ui_mut3855",
+      "skill_huashu-article-e_mut6099",
+      "skill_yuanbao_mut7959",
+      "session_001_mut4033",
+      "skill_session-memory_mut3471",
+      "skill_open-design-load_mut8664",
+      "skill_huashu-research_mut8145",
+      "skill_huashu-topic-gen_mut2544"
     ],
-    "coding": [],
+    "coding": [
+      "task_coding_001_mut9903"
+    ],
     "research": [],
     "creative": [
       "task_creative_001_mut4350"
@@ -176,7 +192,18 @@
       "skill_huashu-prompt-sa_mut8616",
       "skill_swarm-ui_mut1310",
       "skill_verification-loo_mut5331",
-      "skill_autonomous-loops_mut8789"
+      "skill_autonomous-loops_mut8789",
+      "skill_open-design-load_mut4966",
+      "correction_001_mut7339_mut9782_mut8827",
+      "task_coding_001_mut9903",
+      "skill_karpathy-princip_mut3459",
+      "skill_huashu-article-e_mut6099",
+      "skill_swarm-ui_mut3855",
+      "skill_session-memory_mut3471",
+      "skill_yuanbao_mut7959",
+      "skill_open-design-load_mut8664",
+      "skill_huashu-topic-gen_mut2544",
+      "skill_huashu-research_mut8145"
     ],
     "evaluating": [
       "skill_open-design-load_mut3056",
@@ -205,13 +232,32 @@
       "skill_huashu-prompt-sa_mut8616",
       "skill_autonomous-loops_mut8789",
       "skill_verification-loo_mut5331",
-      "instinct_memory_s_mut4843"
+      "instinct_memory_s_mut4843",
+      "skill_open-design-load_mut4966",
+      "instinct_skill_wo_mut1236",
+      "correction_001_mut7339_mut9782_mut8827",
+      "task_coding_001_mut9903",
+      "skill_karpathy-princip_mut3459",
+      "instinct_skill_wo_mut8027",
+      "skill_swarm-ui_mut3855",
+      "instinct_coding_s_mut3741",
+      "skill_huashu-article-e_mut6099",
+      "skill_yuanbao_mut7959",
+      "session_001_mut4033",
+      "skill_session-memory_mut3471",
+      "skill_open-design-load_mut8664",
+      "skill_huashu-research_mut8145",
+      "skill_huashu-topic-gen_mut2544"
     ],
     "deprecated": [
       "instinct_debug_er_mut4132",
       "instinct_ppt_work_mut1933",
       "instinct_audit_wo_mut3328",
-      "instinct_memory_s_mut4843"
+      "instinct_memory_s_mut4843",
+      "instinct_skill_wo_mut1236",
+      "instinct_skill_wo_mut8027",
+      "instinct_coding_s_mut3741",
+      "session_001_mut4033"
     ]
   },
   "by_tag": {
@@ -309,7 +355,8 @@
       "correction_001",
       "correction_001_mut7339",
       "correction_001_mut7339_mut9782",
-      "correction_001_mut7339_mut2800"
+      "correction_001_mut7339_mut2800",
+      "correction_001_mut7339_mut9782_mut8827"
     ],
     "homunculus": [
       "instinct_ppt_work",
@@ -325,14 +372,18 @@
       "instinct_debug_er_mut4132",
       "instinct_ppt_work_mut1933",
       "instinct_audit_wo_mut3328",
-      "instinct_memory_s_mut4843"
+      "instinct_memory_s_mut4843",
+      "instinct_skill_wo_mut1236",
+      "instinct_skill_wo_mut8027",
+      "instinct_coding_s_mut3741"
     ],
     "memory": [
       "preference_001",
       "preference_001_mut2237"
     ],
     "session": [
-      "session_001"
+      "session_001",
+      "session_001_mut4033"
     ],
     "skills": [
       "skill_presentation-bui",
@@ -395,11 +446,21 @@
       "skill_swarm-ui_mut1310",
       "skill_huashu-prompt-sa_mut8616",
       "skill_autonomous-loops_mut8789",
-      "skill_verification-loo_mut5331"
+      "skill_verification-loo_mut5331",
+      "skill_open-design-load_mut4966",
+      "skill_karpathy-princip_mut3459",
+      "skill_swarm-ui_mut3855",
+      "skill_huashu-article-e_mut6099",
+      "skill_yuanbao_mut7959",
+      "skill_session-memory_mut3471",
+      "skill_open-design-load_mut8664",
+      "skill_huashu-research_mut8145",
+      "skill_huashu-topic-gen_mut2544"
     ],
     "task_specific": [
       "task_creative_001_mut4350",
-      "task_analysis_001_mut2906"
+      "task_analysis_001_mut2906",
+      "task_coding_001_mut9903"
     ]
   }
 }
